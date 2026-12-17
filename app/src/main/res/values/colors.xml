@@ -2,4 +2,17 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Main Theme Colors -->
+    <color name="primary">#344C64</color>
+    <color name="primary_dark">#263A4D</color>
+    <color name="accent">#DCE5ED</color>
+
+    <!-- Background Colors -->
+    <color name="background">#FDFDFD</color>
+    <color name="surface">#FFFFFF</color>
+
+    <!-- Text Colors -->
+    <color name="text_primary">#46596B</color>
+    <color name="text_secondary">#788897</color>
 </resources>
