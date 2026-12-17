@@ -1,20 +1,45 @@
+
 package com.shruti.boardlink;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 
-import androidx.activity.EdgeToEdge;
+import com.shruti.boardlink.activities.ApiTestActivity;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+
+import com.shruti.boardlink.activities.LoginActivity;
 
 public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
 
+/*        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    LoginActivity.class
+            );
+
+            startActivity(intent);
+            finish();
+
+        }, 3000);*/
+
+        new Handler(Looper.getMainLooper()).postDelayed(() -> {
+
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    ApiTestActivity.class
+            );
+
+            startActivity(intent);
+            finish();
+
+        }, 2000);
     }
 }
