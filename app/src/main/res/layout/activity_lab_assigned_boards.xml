@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/tvAssignedBoardsTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Assigned Boards"
+            android:textColor="#202832"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/zen_antique"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Boards assigned to your laboratory workspace"
+            android:textColor="#99000000"
+            android:textSize="14sp"
+            android:fontFamily="@font/zen_antique"
+            android:layout_marginBottom="20dp" />
+
+        <TextView
+            android:id="@+id/tvAssignedBoardsCount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Total Assigned Workspaces: 0"
+            android:textColor="#202832"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/zen_antique"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:id="@+id/tvAssignedBoardsEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No assigned workspaces available."
+            android:textColor="#99000000"
+            android:textSize="15sp"
+            android:fontFamily="@font/zen_antique"
+            android:gravity="center"
+            android:padding="24dp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/layoutAssignedBoards"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAssignedBoardsBack"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Back to Dashboard"
+            android:textColor="#FFFFFF"
+            android:fontFamily="@font/zen_antique"
+            android:backgroundTint="#202832"
+            android:layout_marginTop="20dp" />
+
+    </LinearLayout>
+
+</ScrollView>

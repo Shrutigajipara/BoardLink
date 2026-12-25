@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Add New Board"
+                android:textColor="#202832"
+                android:textSize="25sp"
+                android:textStyle="bold"
+                android:fontFamily="@font/zen_antique"/>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Enter the board details below"
+                android:textColor="#99000000"
+                android:textSize="14sp"
+                android:layout_marginTop="6dp"
+                android:fontFamily="@font/zen_antique"/>
+
+            <EditText
+                android:id="@+id/etBoardName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Board Name"
+                android:inputType="textCapWords"
+                android:layout_marginTop="22dp"/>
+
+            <EditText
+                android:id="@+id/etBoardFamily"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Board Family (ESP32, STM32, RP2040)"
+                android:inputType="textCapWords"
+                android:layout_marginTop="10dp"/>
+
+            <EditText
+                android:id="@+id/etManufacturer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Manufacturer"
+                android:inputType="textCapWords"
+                android:layout_marginTop="10dp"/>
+
+            <EditText
+                android:id="@+id/etBoardModel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Model"
+                android:inputType="text"
+                android:layout_marginTop="10dp"/>
+
+            <EditText
+                android:id="@+id/etBoardDescription"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Description"
+                android:inputType="textCapSentences|textMultiLine"
+                android:minLines="3"
+                android:gravity="top"
+                android:layout_marginTop="10dp"/>
+
+            <EditText
+                android:id="@+id/etConnectivity"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Connectivity (USB, Wi-Fi, Bluetooth)"
+                android:inputType="textCapWords"
+                android:layout_marginTop="10dp"/>
+
+            <EditText
+                android:id="@+id/etBoardStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Status (available, reserved, maintenance)"
+                android:inputType="text"
+                android:layout_marginTop="10dp"/>
+
+            <EditText
+                android:id="@+id/etRackLocation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Rack Location"
+                android:inputType="textCapWords"
+                android:layout_marginTop="10dp"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSaveBoard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Save Board"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#202832"
+                android:fontFamily="@font/zen_antique"
+                android:layout_marginTop="24dp"
+                app:cornerRadius="12dp"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCancelBoard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cancel"
+                android:textColor="#FFFFFF"
+                android:backgroundTint="#202832"
+                android:fontFamily="@font/zen_antique"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="20dp"
+                app:cornerRadius="12dp"/>
+
+        </LinearLayout>
+
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

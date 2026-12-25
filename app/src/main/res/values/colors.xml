@@ -3,16 +3,16 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Main Theme Colors -->
-    <color name="primary">#344C64</color>
-    <color name="primary_dark">#263A4D</color>
-    <color name="accent">#DCE5ED</color>
+    <!-- Main Theme -->
+    <color name="primary">#202832</color>
+    <color name="primary_dark">#151C23</color>
+    <color name="accent">#B28B50</color>
 
-    <!-- Background Colors -->
-    <color name="background">#FDFDFD</color>
+    <!-- Background -->
+    <color name="background">#FFFFFF</color>
     <color name="surface">#FFFFFF</color>
 
-    <!-- Text Colors -->
-    <color name="text_primary">#46596B</color>
-    <color name="text_secondary">#788897</color>
+    <!-- Text -->
+    <color name="text_primary">#202832</color>
+    <color name="text_secondary">#99000000</color>
 </resources>
