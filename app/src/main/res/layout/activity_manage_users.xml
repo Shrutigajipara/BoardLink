@@ -4,7 +4,8 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -61,17 +62,29 @@
 
         </com.google.android.material.textfield.TextInputLayout>
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAddUser"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Add New User"
+            android:textColor="@color/white"
+            android:textSize="14sp"
+            android:fontFamily="@font/zen_antique"
+            app:backgroundTint="@color/primary"
+            app:cornerRadius="12dp" />
+
         <TextView
             android:id="@+id/tvUserCount"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Registered Users"
+            android:layout_marginTop="18dp"
+            android:layout_marginBottom="12dp"
+            android:text="Registered Users (0)"
             android:textColor="@color/primary"
             android:textSize="16sp"
-            android:textStyle="bold"
             android:fontFamily="@font/zen_antique"
-            android:layout_marginTop="24dp"
-            android:layout_marginBottom="12dp" />
+            android:textStyle="bold" />
 
         <LinearLayout
             android:id="@+id/layoutUsers"

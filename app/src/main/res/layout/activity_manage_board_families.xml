@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView
+
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Manage Board Families"
+            android:textColor="#202832"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/zen_antique"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Add, view and manage hardware board families."
+            android:textColor="#99000000"
+            android:textSize="14sp"
+            android:layout_marginTop="6dp"
+            android:fontFamily="@font/zen_antique"/>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            app:cardBackgroundColor="#FFFFFF"
+            app:cardCornerRadius="14dp"
+            app:cardElevation="3dp"
+            app:strokeColor="#B28B50"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Add New Family"
+                    android:textColor="#202832"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/zen_antique"/>
+
+                <EditText
+                    android:id="@+id/etFamilyName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:hint="Family Name (e.g. ESP32)"
+                    android:inputType="textCapWords"
+                    android:minHeight="48dp" />
+
+                <EditText
+                    android:id="@+id/etFamilyManufacturer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:hint="Manufacturer"
+                    android:inputType="textCapWords"
+                    android:minHeight="48dp" />
+
+                <EditText
+                    android:id="@+id/etFamilyDescription"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Description"
+                    android:inputType="textCapSentences|textMultiLine"
+                    android:minLines="2"
+                    android:gravity="top"
+                    android:layout_marginTop="8dp"/>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSaveFamily"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Save Family"
+                    android:textColor="#FFFFFF"
+                    android:fontFamily="@font/zen_antique"
+                    android:layout_marginTop="14dp"
+                    app:backgroundTint="#202832"
+                    app:cornerRadius="10dp"/>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/tvFamilyCount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Total Families: 0"
+            android:textColor="#202832"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/zen_antique"
+            android:layout_marginTop="24dp"/>
+
+        <EditText
+            android:id="@+id/etFamilySearch"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="8dp"
+            android:hint="Search by family name or manufacturer"
+            android:inputType="text"
+            android:minHeight="48dp"
+            android:padding="12dp"
+            android:backgroundTint="#B28B50"/>
+
+        <TextView
+            android:id="@+id/tvFamiliesEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No board families available."
+            android:textColor="#99000000"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:padding="20dp"
+            android:fontFamily="@font/zen_antique"/>
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvBoardFamilies"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"
+            android:layout_marginTop="10dp"/>
+
+    </LinearLayout>
+
+</androidx.core.widget.NestedScrollView>

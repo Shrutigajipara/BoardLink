@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fillViewport="true"
+    android:background="#FFFFFF"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Edit User"
+            android:textColor="#202832"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/zen_antique" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="20dp"
+            android:text="Update the user's details and assigned role."
+            android:textColor="#99000000"
+            android:textSize="13sp"
+            android:fontFamily="@font/zen_antique" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:hint="Full Name"
+            app:boxBackgroundMode="outline"
+            app:boxStrokeColor="#B28B50"
+            app:hintTextColor="#202832">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etEditUserName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/zen_antique"
+                android:inputType="textPersonName"
+                android:textColor="#202832"
+                android:textSize="14sp" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="14dp"
+            android:hint="Email Address"
+            app:boxBackgroundMode="outline"
+            app:boxStrokeColor="#B28B50"
+            app:hintTextColor="#202832">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/etEditUserEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="false"
+                android:cursorVisible="false"
+                android:focusable="false"
+                android:fontFamily="@font/zen_antique"
+                android:inputType="textEmailAddress"
+                android:textColor="#99000000"
+                android:textSize="14sp" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:hint="User Role"
+            app:boxBackgroundMode="outline"
+            app:boxStrokeColor="#B28B50"
+            app:hintTextColor="#202832">
+
+            <AutoCompleteTextView
+                android:id="@+id/etEditUserRole"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:contentDescription="Select user role"
+                android:fontFamily="@font/zen_antique"
+                android:inputType="none"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingStart="14dp"
+                android:paddingTop="16dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="16dp"
+                android:textColor="#202832"
+                android:textSize="14sp" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:text="Email cannot be changed from this screen."
+            android:textColor="#99000000"
+            android:textSize="11sp"
+            android:fontFamily="@font/zen_antique" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:weightSum="2">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCancelEditUser"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:fontFamily="@font/zen_antique"
+                android:text="Cancel"
+                android:textAllCaps="false"
+                android:textColor="#202832"
+                android:textSize="13sp"
+                android:backgroundTint="@color/white"
+                app:cornerRadius="9dp"
+                app:strokeColor="#B28B50"
+                app:strokeWidth="1dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSaveUserChanges"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                android:layout_marginStart="6dp"
+                android:fontFamily="@font/zen_antique"
+                android:text="Save Changes"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="12sp"
+                app:backgroundTint="#202832"
+                app:cornerRadius="9dp" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</ScrollView>

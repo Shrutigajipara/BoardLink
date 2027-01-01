@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardBackgroundColor="#FFFFFF"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="2dp"
+    app:strokeColor="#B28B50"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/tvFamilyName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ESP32"
+            android:textColor="#202832"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/zen_antique"/>
+
+        <TextView
+            android:id="@+id/tvFamilyManufacturer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Manufacturer: Espressif"
+            android:textColor="#202832"
+            android:textSize="14sp"
+            android:fontFamily="@font/zen_antique"/>
+
+        <TextView
+            android:id="@+id/tvFamilyDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Family description"
+            android:textColor="#99000000"
+            android:textSize="13sp"
+            android:fontFamily="@font/zen_antique"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="14dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnEditFamily"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Edit"
+                android:textColor="#FFFFFF"
+                android:fontFamily="@font/zen_antique"
+                app:backgroundTint="#202832"/>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDeleteFamily"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:text="Delete"
+                android:textColor="#FFFFFF"
+                android:fontFamily="@font/zen_antique"
+                app:backgroundTint="#151C23"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

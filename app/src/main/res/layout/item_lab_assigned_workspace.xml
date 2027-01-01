@@ -21,43 +21,73 @@
             android:id="@+id/tvWorkspaceName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
             android:fontFamily="@font/zen_antique"
             android:text="ESP32 Testing Workspace"
             android:textColor="#202832"
             android:textSize="19sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="12dp"/>
+            android:textStyle="bold"/>
 
         <TextView
             android:id="@+id/tvWorkspaceBoard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
             android:fontFamily="@font/zen_antique"
-            android:text="Board: esp32_devkit_v1"
+            android:text="Board: ESP32 DevKit"
             android:textColor="#202832"
-            android:textSize="14sp"
-            android:layout_marginBottom="8dp"/>
+            android:textSize="14sp"/>
+
+        <TextView
+            android:id="@+id/tvWorkspaceManufacturer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="@font/zen_antique"
+            android:text="Manufacturer: Espressif"
+            android:textColor="#202832"
+            android:textSize="14sp"/>
+
+        <TextView
+            android:id="@+id/tvWorkspaceModel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="@font/zen_antique"
+            android:text="Model: ESP32-WROOM-32"
+            android:textColor="#202832"
+            android:textSize="14sp"/>
+
+        <TextView
+            android:id="@+id/tvWorkspaceProtocol"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="@font/zen_antique"
+            android:text="Protocol: UART, SPI, I2C"
+            android:textColor="#202832"
+            android:textSize="14sp"/>
 
         <TextView
             android:id="@+id/tvWorkspaceStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
             android:fontFamily="@font/zen_antique"
             android:text="Status: assigned"
             android:textColor="#B28B50"
             android:textSize="14sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="8dp"/>
+            android:textStyle="bold"/>
 
         <TextView
             android:id="@+id/tvWorkspaceRack"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
             android:fontFamily="@font/zen_antique"
             android:text="Rack Location: Rack A - Slot 01"
             android:textColor="#202832"
-            android:textSize="14sp"
-            android:layout_marginBottom="8dp"/>
+            android:textSize="14sp"/>
 
         <TextView
             android:id="@+id/tvWorkspaceAccess"

@@ -1,18 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="18dp">
 
-        <!-- App Name -->
+        <!-- Header -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -22,7 +25,6 @@
             android:textStyle="bold"
             android:fontFamily="@font/zen_antique" />
 
-        <!-- Dashboard Heading -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -31,7 +33,7 @@
             android:textSize="24sp"
             android:textStyle="bold"
             android:fontFamily="@font/zen_antique"
-            android:layout_marginTop="28dp" />
+            android:layout_marginTop="24dp" />
 
         <TextView
             android:layout_width="match_parent"
@@ -42,167 +44,252 @@
             android:fontFamily="@font/zen_antique"
             android:layout_marginTop="8dp" />
 
-        <!-- Assigned Boards Card -->
-        <com.google.android.material.card.MaterialCardView
+        <!-- First Row -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            app:cardBackgroundColor="@color/primary"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="3dp">
+            android:orientation="horizontal"
+            android:layout_marginTop="24dp"
+            android:weightSum="2">
 
-            <LinearLayout
-                android:layout_width="match_parent"
+            <!-- Assigned Boards -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="190dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="7dp"
+                app:cardBackgroundColor="@color/primary"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="3dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="13dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Assigned Boards"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/zen_antique" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="View your assigned laboratory boards."
+                        android:textColor="@color/white"
+                        android:alpha="0.85"
+                        android:textSize="12sp"
+                        android:fontFamily="@font/zen_antique"
+                        android:layout_marginTop="6dp" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnLabAssignedBoards"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="@font/zen_antique"
+                        android:text="Boards"
+                        android:textColor="@color/primary"
+                        android:textSize="13sp"
+                        app:backgroundTint="@color/white"
+                        app:cornerRadius="9dp"
+                        tools:ignore="TouchTargetSizeCheck"
+                        android:layout_gravity="bottom"/>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Reservations -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="18dp">
+                android:layout_weight="1"
+                android:layout_marginStart="7dp"
+                app:cardBackgroundColor="@color/primary"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="3dp">
 
-                <TextView
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Assigned Boards"
-                    android:textColor="@color/white"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/zen_antique" />
+                    android:layout_height="190dp"
+                    android:orientation="vertical"
+                    android:padding="13dp">
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="View and manage your assigned laboratory boards."
-                    android:textColor="@color/white"
-                    android:alpha="0.85"
-                    android:textSize="13sp"
-                    android:fontFamily="@font/zen_antique"
-                    android:layout_marginTop="6dp" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Reservations"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/zen_antique" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnLabAssignedBoards"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="View Assigned Boards"
-                    android:textColor="@color/primary"
-                    android:textSize="14sp"
-                    android:fontFamily="@font/zen_antique"
-                    android:layout_marginTop="14dp"
-                    app:backgroundTint="@color/white"
-                    app:cornerRadius="10dp" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Monitor laboratory reservations."
+                        android:textColor="@color/white"
+                        android:alpha="0.85"
+                        android:textSize="12sp"
+                        android:fontFamily="@font/zen_antique"
+                        android:layout_marginTop="6dp" />
 
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
 
-        <!-- Reservations Card -->
-        <com.google.android.material.card.MaterialCardView
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnLabReservations"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="@font/zen_antique"
+                        android:text="Reservations"
+                        android:textColor="@color/primary"
+                        android:textSize="13sp"
+                        app:backgroundTint="@color/white"
+                        app:cornerRadius="9dp"
+                        tools:ignore="TouchTargetSizeCheck"
+                        android:layout_gravity="bottom"/>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+        <!-- Second Row -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:cardBackgroundColor="@color/primary"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="3dp">
+            android:orientation="horizontal"
+            android:layout_marginTop="14dp"
+            android:weightSum="2">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="18dp">
+            <!-- Service Notices -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="190dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="7dp"
+                app:cardBackgroundColor="@color/primary"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="3dp">
 
-                <TextView
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Reservations"
-                    android:textColor="@color/white"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/zen_antique" />
+                    android:orientation="vertical"
+                    android:padding="13dp">
 
-                <TextView
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Service Notices"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/zen_antique" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Read important laboratory announcements."
+                        android:textColor="@color/white"
+                        android:alpha="0.85"
+                        android:textSize="12sp"
+                        android:fontFamily="@font/zen_antique"
+                        android:layout_marginTop="6dp" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnLabServiceNotices"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="@font/zen_antique"
+                        android:text="Notices"
+                        android:textColor="@color/primary"
+                        android:textSize="13sp"
+                        app:backgroundTint="@color/white"
+                        app:cornerRadius="9dp"
+                        tools:ignore="TouchTargetSizeCheck"
+                        android:layout_gravity="bottom"/>
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- My Profile -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="190dp"
+                android:layout_weight="1"
+                android:layout_marginStart="7dp"
+                app:cardBackgroundColor="@color/primary"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="3dp">
+
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="View and monitor laboratory reservations."
-                    android:textColor="@color/white"
-                    android:alpha="0.85"
-                    android:textSize="13sp"
-                    android:fontFamily="@font/zen_antique"
-                    android:layout_marginTop="6dp" />
+                    android:orientation="vertical"
+                    android:padding="13dp">
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnLabReservations"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="View Reservations"
-                    android:textColor="@color/primary"
-                    android:textSize="14sp"
-                    android:fontFamily="@font/zen_antique"
-                    android:layout_marginTop="14dp"
-                    app:backgroundTint="@color/white"
-                    app:cornerRadius="10dp" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="My Profile"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/zen_antique" />
 
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="View and update your account details."
+                        android:textColor="@color/white"
+                        android:alpha="0.85"
+                        android:textSize="12sp"
+                        android:fontFamily="@font/zen_antique"
+                        android:layout_marginTop="6dp" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
 
-        <!-- Service Notices Card -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:cardBackgroundColor="@color/primary"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="3dp">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnLabProfile"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="@font/zen_antique"
+                        android:text="My Profile"
+                        android:textColor="@color/primary"
+                        android:textSize="13sp"
+                        app:backgroundTint="@color/white"
+                        app:cornerRadius="9dp"
+                        tools:ignore="TouchTargetSizeCheck"
+                        android:layout_gravity="bottom"/>
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="18dp">
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Service Notices"
-                    android:textColor="@color/white"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/zen_antique" />
+        </LinearLayout>
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="View important laboratory service announcements."
-                    android:textColor="@color/white"
-                    android:alpha="0.85"
-                    android:textSize="13sp"
-                    android:fontFamily="@font/zen_antique"
-                    android:layout_marginTop="6dp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnLabServiceNotices"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="View Notices"
-                    android:textColor="@color/primary"
-                    android:textSize="14sp"
-                    android:fontFamily="@font/zen_antique"
-                    android:layout_marginTop="14dp"
-                    app:backgroundTint="@color/white"
-                    app:cornerRadius="10dp" />
-
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Profile Button -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnLabProfile"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="My Profile"
-            android:textColor="@color/white"
-            android:textSize="15sp"
-            android:fontFamily="@font/zen_antique"
-            android:layout_marginTop="26dp"
-            app:backgroundTint="@color/primary"
-            app:cornerRadius="12dp" />
-
-        <!-- Logout Button -->
+        <!-- Logout -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLabLogout"
             android:layout_width="match_parent"
@@ -211,7 +298,7 @@
             android:textColor="@color/primary"
             android:textSize="15sp"
             android:fontFamily="@font/zen_antique"
-            android:layout_marginTop="12dp"
+            android:layout_marginTop="20dp"
             android:layout_marginBottom="16dp"
             app:backgroundTint="@color/accent"
             app:cornerRadius="12dp" />

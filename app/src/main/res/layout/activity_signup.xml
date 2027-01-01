@@ -4,19 +4,21 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="28dp"
-        android:gravity="center_horizontal">
+        android:gravity="center_horizontal"
+        android:padding="24dp">
 
         <Space
             android:layout_width="match_parent"
-            android:layout_height="35dp" />
+            android:layout_height="20dp" />
 
+        <!-- App Name -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -26,26 +28,28 @@
             android:textStyle="bold"
             android:fontFamily="@font/zen_antique" />
 
+        <!-- Heading -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="25dp"
             android:text="Create Account"
             android:textColor="@color/text_primary"
             android:textSize="25sp"
             android:textStyle="bold"
-            android:fontFamily="@font/zen_antique"
-            android:layout_marginTop="30dp" />
+            android:fontFamily="@font/zen_antique" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="25dp"
             android:text="Join BoardLink and get started"
             android:textColor="@color/text_secondary"
             android:textSize="14sp"
-            android:fontFamily="@font/zen_antique"
-            android:layout_marginTop="8dp"
-            android:layout_marginBottom="25dp" />
+            android:fontFamily="@font/zen_antique" />
 
+        <!-- Full Name -->
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -53,101 +57,146 @@
             app:boxBackgroundMode="outline"
             app:boxBackgroundColor="@color/surface"
             app:boxStrokeColor="@color/primary"
-            app:startIconDrawable="@android:drawable/ic_menu_myplaces">
+            app:boxCornerRadiusTopStart="14dp"
+            app:boxCornerRadiusTopEnd="14dp"
+            app:boxCornerRadiusBottomStart="14dp"
+            app:boxCornerRadiusBottomEnd="14dp"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:hintTextColor="@color/primary"
+            app:startIconDrawable="@drawable/ic_person_boardlink"
+            app:startIconTint="@color/primary">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etFullName"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:minHeight="55dp"
                 android:inputType="textPersonName"
                 android:singleLine="true"
                 android:textColor="@color/text_primary"
                 android:fontFamily="@font/zen_antique" />
+
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Email -->
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
             android:hint="Email Address"
-            android:layout_marginTop="16dp"
             app:boxBackgroundMode="outline"
             app:boxBackgroundColor="@color/surface"
             app:boxStrokeColor="@color/primary"
-            app:startIconDrawable="@android:drawable/ic_dialog_email">
+            app:boxCornerRadiusTopStart="14dp"
+            app:boxCornerRadiusTopEnd="14dp"
+            app:boxCornerRadiusBottomStart="14dp"
+            app:boxCornerRadiusBottomEnd="14dp"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:hintTextColor="@color/primary"
+            app:startIconDrawable="@drawable/ic_email_boardlink"
+            app:startIconTint="@color/primary">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etEmail"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:minHeight="55dp"
                 android:inputType="textEmailAddress"
                 android:singleLine="true"
                 android:textColor="@color/text_primary"
                 android:fontFamily="@font/zen_antique" />
+
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Password -->
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
             android:hint="Password"
-            android:layout_marginTop="16dp"
             app:boxBackgroundMode="outline"
             app:boxBackgroundColor="@color/surface"
             app:boxStrokeColor="@color/primary"
-            app:startIconDrawable="@android:drawable/ic_lock_lock"
+            app:boxCornerRadiusTopStart="14dp"
+            app:boxCornerRadiusTopEnd="14dp"
+            app:boxCornerRadiusBottomStart="14dp"
+            app:boxCornerRadiusBottomEnd="14dp"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:hintTextColor="@color/primary"
+            app:startIconDrawable="@drawable/ic_lock_boardlink"
+            app:startIconTint="@color/primary"
             app:endIconMode="password_toggle">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etPassword"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:minHeight="55dp"
                 android:inputType="textPassword"
                 android:singleLine="true"
                 android:textColor="@color/text_primary"
                 android:fontFamily="@font/zen_antique" />
+
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Confirm Password -->
         <com.google.android.material.textfield.TextInputLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
             android:hint="Confirm Password"
-            android:layout_marginTop="16dp"
             app:boxBackgroundMode="outline"
             app:boxBackgroundColor="@color/surface"
             app:boxStrokeColor="@color/primary"
-            app:startIconDrawable="@android:drawable/ic_lock_lock"
+            app:boxCornerRadiusTopStart="14dp"
+            app:boxCornerRadiusTopEnd="14dp"
+            app:boxCornerRadiusBottomStart="14dp"
+            app:boxCornerRadiusBottomEnd="14dp"
+            app:boxStrokeWidth="1dp"
+            app:boxStrokeWidthFocused="2dp"
+            app:hintTextColor="@color/primary"
+            app:startIconDrawable="@drawable/ic_lock_boardlink"
+            app:startIconTint="@color/primary"
             app:endIconMode="password_toggle">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etConfirmPassword"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:minHeight="55dp"
                 android:inputType="textPassword"
                 android:singleLine="true"
                 android:textColor="@color/text_primary"
                 android:fontFamily="@font/zen_antique" />
+
         </com.google.android.material.textfield.TextInputLayout>
 
+        <!-- Create Account Button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnSignUp"
             android:layout_width="match_parent"
             android:layout_height="55dp"
+            android:layout_marginTop="28dp"
             android:text="Create Account"
             android:textSize="16sp"
             android:textAllCaps="false"
             android:textColor="@color/white"
             android:textStyle="bold"
             android:fontFamily="@font/zen_antique"
-            android:layout_marginTop="28dp"
             app:backgroundTint="@color/primary"
-            app:cornerRadius="12dp" />
+            app:cornerRadius="14dp" />
 
+        <!-- Login Link -->
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center"
             android:layout_marginTop="22dp"
-            android:layout_marginBottom="20dp">
+            android:layout_marginBottom="20dp"
+            android:orientation="horizontal"
+            android:gravity="center">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -170,4 +219,5 @@
         </LinearLayout>
 
     </LinearLayout>
+
 </ScrollView>

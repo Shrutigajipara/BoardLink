@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">BoardLink</string>
+    <string-array name="board_statuses">
+        <item>available</item>
+        <item>reserved</item>
+        <item>maintenance</item>
+    </string-array>
 </resources>

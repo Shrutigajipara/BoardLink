@@ -55,6 +55,15 @@ public class BoardAdapter extends RecyclerView.Adapter<BoardAdapter.BoardViewHol
         holder.tvBoardFamily.setText("Board Family: " + board.getString("boardFamily"));
         holder.tvManufacturer.setText("Manufacturer: " + board.getString("manufacturer"));
         holder.tvBoardModel.setText("Model: " + board.getString("model"));
+
+        String protocol = board.getString("protocol");
+
+        if (protocol == null || protocol.trim().isEmpty()) {
+            holder.tvBoardProtocol.setText("Protocol: Not specified");
+        } else {
+            holder.tvBoardProtocol.setText("Protocol: " + protocol);
+        }
+
         holder.tvBoardStatus.setText("Status: " + board.getString("status"));
         holder.tvBoardLocation.setText("Location: " + board.getString("location"));
 
@@ -114,7 +123,8 @@ public class BoardAdapter extends RecyclerView.Adapter<BoardAdapter.BoardViewHol
     static class BoardViewHolder extends RecyclerView.ViewHolder {
 
         TextView tvBoardName, tvBoardFamily, tvManufacturer;
-        TextView tvBoardModel, tvBoardStatus, tvBoardLocation;
+        TextView tvBoardModel, tvBoardProtocol;
+        TextView tvBoardStatus, tvBoardLocation;
 
         MaterialButton btnEditBoard, btnDeleteBoard;
 
@@ -125,6 +135,7 @@ public class BoardAdapter extends RecyclerView.Adapter<BoardAdapter.BoardViewHol
             tvBoardFamily = itemView.findViewById(R.id.tvBoardFamily);
             tvManufacturer = itemView.findViewById(R.id.tvManufacturer);
             tvBoardModel = itemView.findViewById(R.id.tvBoardModel);
+            tvBoardProtocol = itemView.findViewById(R.id.tvBoardProtocol);
             tvBoardStatus = itemView.findViewById(R.id.tvBoardStatus);
             tvBoardLocation = itemView.findViewById(R.id.tvBoardLocation);
 

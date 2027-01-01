@@ -18,7 +18,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
 
     MaterialButton btnManageUsers, btnManageBoards,
             btnAdminReservations, btnManageServiceNotices,
-            btnAdminProfile, btnAdminLogout;
+            btnAdminProfile, btnAdminLogout, btnManageBoardFamilies;
 
     FirebaseAuth firebaseAuth;
     FirebaseFirestore firestore;
@@ -36,6 +36,7 @@ public class AdminDashboardActivity extends AppCompatActivity {
         btnManageServiceNotices = findViewById(R.id.btnManageServiceNotices);
         btnAdminProfile = findViewById(R.id.btnAdminProfile);
         btnAdminLogout = findViewById(R.id.btnAdminLogout);
+        btnManageBoardFamilies = findViewById(R.id.btnManageBoardFamilies);
 
         // Initialize Firebase
         firebaseAuth = FirebaseAuth.getInstance();
@@ -59,6 +60,15 @@ public class AdminDashboardActivity extends AppCompatActivity {
             Intent intent = new Intent(
                     AdminDashboardActivity.this,
                     ManageBoardsActivity.class
+            );
+            startActivity(intent);
+        });
+
+        // Manage Board Families
+        btnManageBoardFamilies.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    AdminDashboardActivity.this,
+                    ManageBoardFamiliesActivity.class
             );
             startActivity(intent);
         });
