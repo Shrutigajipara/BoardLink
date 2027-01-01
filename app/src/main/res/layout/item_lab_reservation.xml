@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="14dp"
+    app:cardBackgroundColor="#FFFFFF"
+    app:cardCornerRadius="12dp"
+    app:cardElevation="3dp"
+    app:strokeColor="#B28B50"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/tvLabReservationBoard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Board: ESP32"
+            android:textColor="#202832"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/zen_antique"
+            android:layout_marginBottom="10dp"/>
+
+        <TextView
+            android:id="@+id/tvLabReservationDeveloper"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Developer: Developer Name"
+            android:textColor="#202832"
+            android:textSize="14sp"
+            android:fontFamily="@font/zen_antique"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/tvLabReservationEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Email: developer@email.com"
+            android:textColor="#202832"
+            android:textSize="14sp"
+            android:fontFamily="@font/zen_antique"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/tvLabReservationPurpose"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Purpose: Testing"
+            android:textColor="#202832"
+            android:textSize="14sp"
+            android:fontFamily="@font/zen_antique"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/tvLabReservationStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Status: pending"
+            android:textColor="#B28B50"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:fontFamily="@font/zen_antique"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:id="@+id/tvLabReservationDate"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Requested Date: 25-12-2026"
+            android:textColor="#202832"
+            android:textSize="14sp"
+            android:fontFamily="@font/zen_antique"/>
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

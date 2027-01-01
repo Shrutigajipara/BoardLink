@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/tvManageBoardsTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Manage Boards"
+        android:textColor="#202832"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:fontFamily="@font/zen_antique"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/tvBoardsSubtitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="View and manage development boards"
+        android:textColor="#99000000"
+        android:textSize="14sp"
+        android:fontFamily="@font/zen_antique"
+        android:layout_marginTop="6dp"
+        app:layout_constraintTop_toBottomOf="@id/tvManageBoardsTitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAddBoard"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="+ Add New Board"
+        android:textColor="#FFFFFF"
+        android:backgroundTint="#202832"
+        android:fontFamily="@font/zen_antique"
+        android:layout_marginTop="24dp"
+        app:cornerRadius="12dp"
+        app:layout_constraintTop_toBottomOf="@id/tvBoardsSubtitle"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <EditText
+        android:id="@+id/etSearchBoards"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:hint="Search by name, family, model, protocol..."
+        android:inputType="text"
+        android:singleLine="true"
+        android:minHeight="52dp"
+        android:padding="12dp"
+        android:textColor="#202832"
+        android:textColorHint="#99000000"
+        android:fontFamily="@font/zen_antique"
+        app:layout_constraintTop_toBottomOf="@id/btnAddBoard"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/tvBoardFilterLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Filter by Status"
+        android:textColor="#202832"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        android:fontFamily="@font/zen_antique"
+        android:layout_marginTop="14dp"
+        app:layout_constraintTop_toBottomOf="@id/etSearchBoards"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <Spinner
+        android:id="@+id/spBoardStatusFilter"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginTop="4dp"
+        android:backgroundTint="#202832"
+        android:spinnerMode="dropdown"
+        app:layout_constraintTop_toBottomOf="@id/tvBoardFilterLabel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <TextView
+        android:id="@+id/tvBoardsCount"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Boards"
+        android:textColor="#202832"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:fontFamily="@font/zen_antique"
+        android:layout_marginTop="14dp"
+        app:layout_constraintTop_toBottomOf="@id/spBoardStatusFilter"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/tvBoardsEmpty"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="No matching boards found."
+        android:textColor="#99000000"
+        android:textSize="15sp"
+        android:gravity="center"
+        android:fontFamily="@font/zen_antique"
+        android:visibility="gone"
+        android:layout_marginTop="24dp"
+        app:layout_constraintTop_toBottomOf="@id/tvBoardsCount"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvBoards"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:clipToPadding="false"
+        android:paddingBottom="12dp"
+        app:layout_constraintTop_toBottomOf="@id/tvBoardsCount"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
