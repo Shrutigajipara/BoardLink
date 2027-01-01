@@ -1,18 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:padding="18dp">
 
-        <!-- App Name -->
+        <!-- Header -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -22,7 +25,6 @@
             android:textStyle="bold"
             android:fontFamily="@font/zen_antique" />
 
-        <!-- Dashboard Heading -->
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -31,237 +33,413 @@
             android:textSize="24sp"
             android:textStyle="bold"
             android:fontFamily="@font/zen_antique"
-            android:layout_marginTop="28dp" />
+            android:layout_marginTop="24dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Manage users, workspaces and BoardLink activities from one place."
+            android:layout_marginTop="8dp"
+            android:text="Manage users, boards and BoardLink activities from one place."
             android:textColor="@color/text_secondary"
             android:textSize="14sp"
-            android:fontFamily="@font/zen_antique"
-            android:layout_marginTop="8dp" />
+            android:fontFamily="@font/zen_antique" />
 
-        <!-- Manage Users Card -->
-        <com.google.android.material.card.MaterialCardView
+        <!-- ROW 1 -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            app:cardBackgroundColor="@color/primary"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="3dp">
+            android:layout_marginTop="24dp"
+            android:orientation="horizontal"
+            android:weightSum="2">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="18dp">
+            <!-- Manage Users -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="190dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="7dp"
+                app:cardBackgroundColor="@color/primary"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="3dp">
 
-                <TextView
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Manage Users"
-                    android:textColor="@color/white"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/zen_antique" />
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="13dp">
 
-                <TextView
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Manage Users"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/zen_antique" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="View and manage registered accounts."
+                        android:textColor="@color/white"
+                        android:alpha="0.85"
+                        android:textSize="12sp"
+                        android:fontFamily="@font/zen_antique" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnManageUsers"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="@font/zen_antique"
+                        android:text="Manage Users"
+                        android:textAllCaps="false"
+                        android:textColor="@color/primary"
+                        android:textSize="12sp"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="2dp"
+                        app:backgroundTint="@color/white"
+                        app:cornerRadius="9dp"
+                        tools:ignore="TouchTargetSizeCheck" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Manage Boards -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="190dp"
+                android:layout_weight="1"
+                android:layout_marginStart="7dp"
+                app:cardBackgroundColor="@color/primary"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="3dp">
+
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="View users, search accounts and manage roles and account status."
-                    android:textColor="@color/white"
-                    android:alpha="0.85"
-                    android:textSize="13sp"
-                    android:fontFamily="@font/zen_antique"
-                    android:layout_marginTop="6dp" />
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="13dp">
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnManageUsers"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Manage Users"
-                    android:textColor="@color/primary"
-                    android:textSize="14sp"
-                    android:fontFamily="@font/zen_antique"
-                    android:layout_marginTop="14dp"
-                    app:backgroundTint="@color/white"
-                    app:cornerRadius="10dp" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Manage Boards"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/zen_antique" />
 
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="View and manage hardware boards."
+                        android:textColor="@color/white"
+                        android:alpha="0.85"
+                        android:textSize="12sp"
+                        android:fontFamily="@font/zen_antique" />
 
-        <!-- Manage Boards Card -->
-        <com.google.android.material.card.MaterialCardView
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnManageBoards"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="@font/zen_antique"
+                        android:text="Manage Boards"
+                        android:textAllCaps="false"
+                        android:textColor="@color/primary"
+                        android:textSize="12sp"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="2dp"
+                        app:backgroundTint="@color/white"
+                        app:cornerRadius="9dp"
+                        tools:ignore="TouchTargetSizeCheck" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+        <!-- ROW 2 -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:cardBackgroundColor="@color/primary"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="3dp">
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal"
+            android:weightSum="2">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="18dp">
+            <!-- Board Families -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="190dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="7dp"
+                app:cardBackgroundColor="@color/primary"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="3dp">
 
-                <TextView
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Manage Boards"
-                    android:textColor="@color/white"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/zen_antique" />
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="13dp">
 
-                <TextView
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Board Families"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/zen_antique" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Add and manage hardware families."
+                        android:textColor="@color/white"
+                        android:alpha="0.85"
+                        android:textSize="12sp"
+                        android:fontFamily="@font/zen_antique" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnManageBoardFamilies"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="@font/zen_antique"
+                        android:text="Manage Families"
+                        android:textAllCaps="false"
+                        android:textColor="@color/primary"
+                        android:textSize="12sp"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="2dp"
+                        app:backgroundTint="@color/white"
+                        app:cornerRadius="9dp"
+                        tools:ignore="TouchTargetSizeCheck" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Reservations -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="190dp"
+                android:layout_weight="1"
+                android:layout_marginStart="7dp"
+                app:cardBackgroundColor="@color/primary"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="3dp">
+
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="View and manage workspace boards."
-                    android:textColor="@color/white"
-                    android:alpha="0.85"
-                    android:textSize="13sp"
-                    android:fontFamily="@font/zen_antique"
-                    android:layout_marginTop="6dp" />
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="13dp">
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnManageBoards"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Manage Boards"
-                    android:textColor="@color/primary"
-                    android:textSize="14sp"
-                    android:fontFamily="@font/zen_antique"
-                    android:layout_marginTop="14dp"
-                    app:backgroundTint="@color/white"
-                    app:cornerRadius="10dp" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Reservations"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/zen_antique" />
 
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Review and manage reservations."
+                        android:textColor="@color/white"
+                        android:alpha="0.85"
+                        android:textSize="12sp"
+                        android:fontFamily="@font/zen_antique" />
 
-        <!-- Reservations Card -->
-        <com.google.android.material.card.MaterialCardView
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAdminReservations"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="@font/zen_antique"
+                        android:text="Reservations"
+                        android:textAllCaps="false"
+                        android:textColor="@color/primary"
+                        android:textSize="12sp"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="2dp"
+                        app:backgroundTint="@color/white"
+                        app:cornerRadius="9dp"
+                        tools:ignore="TouchTargetSizeCheck" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+
+        <!-- ROW 3 -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:cardBackgroundColor="@color/primary"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="3dp">
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal"
+            android:weightSum="2">
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="18dp">
+            <!-- Service Notices -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="190dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="7dp"
+                app:cardBackgroundColor="@color/primary"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="3dp">
 
-                <TextView
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Reservations"
-                    android:textColor="@color/white"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/zen_antique" />
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="13dp">
 
-                <TextView
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Service Notices"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/zen_antique" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Create and manage service announcements."
+                        android:textColor="@color/white"
+                        android:alpha="0.85"
+                        android:textSize="12sp"
+                        android:fontFamily="@font/zen_antique" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnManageServiceNotices"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="@font/zen_antique"
+                        android:text="Manage Notices"
+                        android:textAllCaps="false"
+                        android:textColor="@color/primary"
+                        android:textSize="12sp"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="2dp"
+                        app:backgroundTint="@color/white"
+                        app:cornerRadius="9dp"
+                        tools:ignore="TouchTargetSizeCheck" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- My Profile -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="0dp"
+                android:layout_height="190dp"
+                android:layout_weight="1"
+                android:layout_marginStart="7dp"
+                app:cardBackgroundColor="@color/primary"
+                app:cardCornerRadius="14dp"
+                app:cardElevation="3dp">
+
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Monitor and manage workspace reservations."
-                    android:textColor="@color/white"
-                    android:alpha="0.85"
-                    android:textSize="13sp"
-                    android:fontFamily="@font/zen_antique"
-                    android:layout_marginTop="6dp" />
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:padding="13dp">
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnAdminReservations"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="View Reservations"
-                    android:textColor="@color/primary"
-                    android:textSize="14sp"
-                    android:fontFamily="@font/zen_antique"
-                    android:layout_marginTop="14dp"
-                    app:backgroundTint="@color/white"
-                    app:cornerRadius="10dp" />
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="My Profile"
+                        android:textColor="@color/white"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/zen_antique" />
 
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="View and update your profile details."
+                        android:textColor="@color/white"
+                        android:alpha="0.85"
+                        android:textSize="12sp"
+                        android:fontFamily="@font/zen_antique" />
 
-        <!-- Service Notices Card -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:cardBackgroundColor="@color/primary"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="3dp">
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="18dp">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnAdminProfile"
+                        android:layout_width="match_parent"
+                        android:layout_height="42dp"
+                        android:layout_marginTop="12dp"
+                        android:fontFamily="@font/zen_antique"
+                        android:text="My Profile"
+                        android:textAllCaps="false"
+                        android:textColor="@color/primary"
+                        android:textSize="12sp"
+                        android:paddingStart="2dp"
+                        android:paddingEnd="2dp"
+                        app:backgroundTint="@color/white"
+                        app:cornerRadius="9dp"
+                        tools:ignore="TouchTargetSizeCheck" />
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Service Notices"
-                    android:textColor="@color/white"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    android:fontFamily="@font/zen_antique" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Create and manage important service announcements."
-                    android:textColor="@color/white"
-                    android:alpha="0.85"
-                    android:textSize="13sp"
-                    android:fontFamily="@font/zen_antique"
-                    android:layout_marginTop="6dp" />
+        </LinearLayout>
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnManageServiceNotices"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="Manage Notices"
-                    android:textColor="@color/primary"
-                    android:textSize="14sp"
-                    android:fontFamily="@font/zen_antique"
-                    android:layout_marginTop="14dp"
-                    app:backgroundTint="@color/white"
-                    app:cornerRadius="10dp" />
-
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Profile Button -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnAdminProfile"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="My Profile"
-            android:textColor="@color/white"
-            android:textSize="15sp"
-            android:fontFamily="@font/zen_antique"
-            android:layout_marginTop="26dp"
-            app:backgroundTint="@color/primary"
-            app:cornerRadius="12dp" />
-
-        <!-- Logout Button -->
+        <!-- Logout -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnAdminLogout"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginTop="20dp"
+            android:layout_marginBottom="16dp"
             android:text="Logout"
             android:textColor="@color/primary"
             android:textSize="15sp"
+            android:textAllCaps="false"
             android:fontFamily="@font/zen_antique"
-            android:layout_marginTop="12dp"
-            android:layout_marginBottom="16dp"
             app:backgroundTint="@color/accent"
             app:cornerRadius="12dp" />
 

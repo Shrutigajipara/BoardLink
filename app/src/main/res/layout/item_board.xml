@@ -58,6 +58,16 @@
             android:fontFamily="@font/zen_antique"/>
 
         <TextView
+            android:id="@+id/tvBoardProtocol"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:text="Protocol: UART, SPI, I2C"
+            android:textColor="#99000000"
+            android:textSize="14sp"
+            android:fontFamily="@font/zen_antique"/>
+
+        <TextView
             android:id="@+id/tvBoardStatus"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

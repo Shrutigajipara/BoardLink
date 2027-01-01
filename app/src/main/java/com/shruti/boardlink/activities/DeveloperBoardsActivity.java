@@ -1,7 +1,8 @@
-
 package com.shruti.boardlink.activities;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -25,15 +26,20 @@ import com.shruti.boardlink.R;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 public class DeveloperBoardsActivity extends AppCompatActivity {
 
     TextView tvBoardsCount, tvBoardsEmpty;
+    EditText etSearchDeveloperBoards;
     RecyclerView rvDeveloperBoards;
 
     FirebaseFirestore firestore;
+
     ArrayList<QueryDocumentSnapshot> boardList;
+    ArrayList<QueryDocumentSnapshot> allBoardsList;
+
     DeveloperBoardAdapter adapter;
 
     @Override
@@ -43,10 +49,13 @@ public class DeveloperBoardsActivity extends AppCompatActivity {
 
         tvBoardsCount = findViewById(R.id.tvDeveloperBoardsCount);
         tvBoardsEmpty = findViewById(R.id.tvDeveloperBoardsEmpty);
+        etSearchDeveloperBoards = findViewById(R.id.etSearchDeveloperBoards);
         rvDeveloperBoards = findViewById(R.id.rvDeveloperBoards);
 
         firestore = FirebaseFirestore.getInstance();
+
         boardList = new ArrayList<>();
+        allBoardsList = new ArrayList<>();
 
         rvDeveloperBoards.setLayoutManager(
                 new LinearLayoutManager(this)
@@ -55,6 +64,36 @@ public class DeveloperBoardsActivity extends AppCompatActivity {
         adapter = new DeveloperBoardAdapter();
         rvDeveloperBoards.setAdapter(adapter);
 
+        etSearchDeveloperBoards.addTextChangedListener(new TextWatcher() {
+
+            @Override
+            public void beforeTextChanged(
+                    CharSequence s,
+                    int start,
+                    int count,
+                    int after
+            ) {
+            }
+
+            @Override
+            public void onTextChanged(
+                    CharSequence s,
+                    int start,
+                    int before,
+                    int count
+            ) {
+                filterBoards(s.toString());
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
         loadBoards();
     }
 
@@ -64,25 +103,15 @@ public class DeveloperBoardsActivity extends AppCompatActivity {
                 .get()
                 .addOnSuccessListener(querySnapshot -> {
 
-                    boardList.clear();
+                    allBoardsList.clear();
 
                     for (QueryDocumentSnapshot document : querySnapshot) {
-                        boardList.add(document);
+                        allBoardsList.add(document);
                     }
 
-                    tvBoardsCount.setText(
-                            "Boards (" + boardList.size() + ")"
+                    filterBoards(
+                            etSearchDeveloperBoards.getText().toString()
                     );
-
-                    if (boardList.isEmpty()) {
-                        tvBoardsEmpty.setVisibility(View.VISIBLE);
-                        rvDeveloperBoards.setVisibility(View.GONE);
-                    } else {
-                        tvBoardsEmpty.setVisibility(View.GONE);
-                        rvDeveloperBoards.setVisibility(View.VISIBLE);
-                    }
-
-                    adapter.notifyDataSetChanged();
 
                 })
                 .addOnFailureListener(e -> Toast.makeText(
@@ -92,16 +121,92 @@ public class DeveloperBoardsActivity extends AppCompatActivity {
                 ).show());
     }
 
+    private void filterBoards(String searchText) {
+
+        boardList.clear();
+
+        String query = searchText.trim().toLowerCase(Locale.ROOT);
+
+        for (QueryDocumentSnapshot document : allBoardsList) {
+
+            String boardName = getValue(document, "boardName");
+            String boardFamily = getValue(document, "boardFamily");
+            String manufacturer = getValue(document, "manufacturer");
+            String model = getValue(document, "model");
+            String protocol = getValue(document, "protocol");
+
+            if (boardName.toLowerCase(Locale.ROOT).contains(query)
+                    || boardFamily.toLowerCase(Locale.ROOT).contains(query)
+                    || manufacturer.toLowerCase(Locale.ROOT).contains(query)
+                    || model.toLowerCase(Locale.ROOT).contains(query)
+                    || protocol.toLowerCase(Locale.ROOT).contains(query)) {
+
+                boardList.add(document);
+            }
+        }
+
+        int totalBoards = allBoardsList.size();
+        int matchingBoards = boardList.size();
+
+        if (query.isEmpty()) {
+
+            tvBoardsCount.setText(
+                    "Boards (" + totalBoards + ")"
+            );
+
+        } else {
+
+            tvBoardsCount.setText(
+                    "Boards (" + matchingBoards + "/" + totalBoards + ")"
+            );
+        }
+
+        if (matchingBoards == 0) {
+
+            tvBoardsEmpty.setVisibility(View.VISIBLE);
+            rvDeveloperBoards.setVisibility(View.GONE);
+
+            if (totalBoards == 0) {
+                tvBoardsEmpty.setText(
+                        "No boards are currently available."
+                );
+            } else {
+                tvBoardsEmpty.setText(
+                        "No matching boards found."
+                );
+            }
+
+        } else {
+
+            tvBoardsEmpty.setVisibility(View.GONE);
+            rvDeveloperBoards.setVisibility(View.VISIBLE);
+        }
+
+        adapter.notifyDataSetChanged();
+    }
+
+    private String getValue(
+            QueryDocumentSnapshot document,
+            String field
+    ) {
+
+        String value = document.getString(field);
+
+        return value == null ? "" : value;
+    }
+
     private void showReservationDialog(QueryDocumentSnapshot board) {
 
         String status = board.getString("status");
 
         if (status == null || !status.equalsIgnoreCase("available")) {
+
             Toast.makeText(
                     this,
                     "This board is not currently available.",
                     Toast.LENGTH_SHORT
             ).show();
+
             return;
         }
 
@@ -109,14 +214,6 @@ public class DeveloperBoardsActivity extends AppCompatActivity {
         etPurpose.setHint("Enter reservation purpose");
         etPurpose.setMinLines(2);
         etPurpose.setPadding(30, 20, 30, 20);
-
-        new AlertDialog.Builder(this)
-                .setTitle("Request Board Reservation")
-                .setMessage("Board: " + board.getString("boardName"))
-                .setView(etPurpose)
-                .setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss())
-                .setPositiveButton("Submit Request", null)
-                .create();
 
         AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle("Request Board Reservation")
@@ -146,16 +243,19 @@ public class DeveloperBoardsActivity extends AppCompatActivity {
     private void submitReservation(
             QueryDocumentSnapshot board,
             String purpose,
-            AlertDialog dialog) {
+            AlertDialog dialog
+    ) {
 
         FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
 
         if (user == null) {
+
             Toast.makeText(
                     this,
                     "Please log in again.",
                     Toast.LENGTH_SHORT
             ).show();
+
             return;
         }
 
@@ -194,7 +294,9 @@ public class DeveloperBoardsActivity extends AppCompatActivity {
         @NonNull
         @Override
         public BoardViewHolder onCreateViewHolder(
-                @NonNull ViewGroup parent, int viewType) {
+                @NonNull ViewGroup parent,
+                int viewType
+        ) {
 
             View view = LayoutInflater.from(parent.getContext())
                     .inflate(R.layout.item_developer_board, parent, false);
@@ -204,34 +306,41 @@ public class DeveloperBoardsActivity extends AppCompatActivity {
 
         @Override
         public void onBindViewHolder(
-                @NonNull BoardViewHolder holder, int position) {
+                @NonNull BoardViewHolder holder,
+                int position
+        ) {
 
             QueryDocumentSnapshot board = boardList.get(position);
 
+            String boardName = board.getString("boardName");
+            String boardFamily = board.getString("boardFamily");
+            String manufacturer = board.getString("manufacturer");
+            String model = board.getString("model");
+            String status = board.getString("status");
+            String location = board.getString("location");
+
             holder.tvBoardName.setText(
-                    "Board: " + board.getString("boardName")
+                    "Board: " + getDisplayValue(boardName)
             );
 
             holder.tvBoardFamily.setText(
-                    "Board Family: " + board.getString("boardFamily")
+                    "Board Family: " + getDisplayValue(boardFamily)
             );
 
             holder.tvManufacturer.setText(
-                    "Manufacturer: " + board.getString("manufacturer")
+                    "Manufacturer: " + getDisplayValue(manufacturer)
             );
 
             holder.tvBoardModel.setText(
-                    "Model: " + board.getString("model")
+                    "Model: " + getDisplayValue(model)
             );
 
-            String status = board.getString("status");
-
             holder.tvBoardStatus.setText(
-                    "Status: " + (status == null ? "Unknown" : status)
+                    "Status: " + getDisplayValue(status)
             );
 
             holder.tvBoardLocation.setText(
-                    "Location: " + board.getString("location")
+                    "Location: " + getDisplayValue(location)
             );
 
             boolean available = status != null
@@ -243,9 +352,9 @@ public class DeveloperBoardsActivity extends AppCompatActivity {
                     available ? 1.0f : 0.5f
             );
 
-            holder.btnRequestReservation.setOnClickListener(v ->
-                    showReservationDialog(board)
-            );
+            holder.btnRequestReservation.setOnClickListener(v -> {
+                showReservationDialog(board);
+            });
         }
 
         @Override
@@ -275,5 +384,12 @@ public class DeveloperBoardsActivity extends AppCompatActivity {
                 );
             }
         }
+    }
+
+    private String getDisplayValue(String value) {
+
+        return value == null || value.trim().isEmpty()
+                ? "Not specified"
+                : value;
     }
 }

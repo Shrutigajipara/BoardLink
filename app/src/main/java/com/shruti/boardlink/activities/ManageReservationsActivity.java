@@ -2,14 +2,10 @@
 package com.shruti.boardlink.activities;
 
 import android.os.Bundle;
-import android.graphics.Color;
-import android.util.TypedValue;
-import android.view.Gravity;
 import android.view.View;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
+import java.util.Locale;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
@@ -17,22 +13,43 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.google.android.material.button.MaterialButton;
-import com.google.android.material.card.MaterialCardView;
+import com.google.firebase.firestore.DocumentReference;
+import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.google.firebase.firestore.QueryDocumentSnapshot;
+import com.google.firebase.firestore.QuerySnapshot;
 import com.shruti.boardlink.R;
+import com.shruti.boardlink.adapters.ReservationAdapter;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.EditText;
+import android.widget.Spinner;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
 
 public class ManageReservationsActivity extends AppCompatActivity {
 
-    TextView tvReservationsCount, tvReservationsEmpty;
-    RecyclerView rvAdminReservations;
+    private TextView tvReservationsCount, tvReservationsEmpty;
+    private RecyclerView rvAdminReservations;
 
-    FirebaseFirestore firestore;
-    ArrayList<QueryDocumentSnapshot> reservationList;
-    ReservationAdapter adapter;
+    private FirebaseFirestore firestore;
+
+    private ArrayList<QueryDocumentSnapshot> reservationList;
+
+    private EditText etReservationSearch;
+    private Spinner spReservationStatusFilter;
+
+    private ArrayList<QueryDocumentSnapshot> allReservationList;
+
+    private HashMap<String, String> developerSearchData;
+    private String selectedStatus = "All";
+    private String searchText = "";
+    private ReservationAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,15 +60,29 @@ public class ManageReservationsActivity extends AppCompatActivity {
         tvReservationsEmpty = findViewById(R.id.tvAdminReservationsEmpty);
         rvAdminReservations = findViewById(R.id.rvAdminReservations);
 
+        etReservationSearch = findViewById(R.id.etReservationSearch);
+        spReservationStatusFilter = findViewById(R.id.spReservationStatusFilter);
+
         firestore = FirebaseFirestore.getInstance();
+
         reservationList = new ArrayList<>();
+        allReservationList = new ArrayList<>();
+        developerSearchData = new HashMap<>();
 
         rvAdminReservations.setLayoutManager(
                 new LinearLayoutManager(this)
         );
 
-        adapter = new ReservationAdapter();
+        adapter = new ReservationAdapter(
+                reservationList,
+                firestore,
+                this::confirmStatusChange
+        );
+
         rvAdminReservations.setAdapter(adapter);
+
+        setupStatusFilter();
+        setupSearch();
     }
 
     @Override
@@ -66,25 +97,46 @@ public class ManageReservationsActivity extends AppCompatActivity {
                 .get()
                 .addOnSuccessListener(querySnapshot -> {
 
-                    reservationList.clear();
+                    allReservationList.clear();
+                    developerSearchData.clear();
 
                     for (QueryDocumentSnapshot document : querySnapshot) {
-                        reservationList.add(document);
+                        allReservationList.add(document);
                     }
 
-                    tvReservationsCount.setText(
-                            "Reservations (" + reservationList.size() + ")"
-                    );
+                    firestore.collection("users")
+                            .get()
+                            .addOnSuccessListener(usersSnapshot -> {
 
-                    if (reservationList.isEmpty()) {
-                        tvReservationsEmpty.setVisibility(View.VISIBLE);
-                        rvAdminReservations.setVisibility(View.GONE);
-                    } else {
-                        tvReservationsEmpty.setVisibility(View.GONE);
-                        rvAdminReservations.setVisibility(View.VISIBLE);
-                    }
+                                for (DocumentSnapshot user : usersSnapshot) {
 
-                    adapter.notifyDataSetChanged();
+                                    String fullName = user.getString("fullName");
+                                    String email = user.getString("email");
+
+                                    String searchData =
+                                            (fullName == null ? "" : fullName)
+                                                    + " "
+                                                    + (email == null ? "" : email);
+
+                                    developerSearchData.put(
+                                            user.getId(),
+                                            searchData.toLowerCase(Locale.ROOT)
+                                    );
+                                }
+
+                                applyFilters();
+                            })
+                            .addOnFailureListener(e -> {
+
+                                Toast.makeText(
+                                        this,
+                                        "Unable to load developer details: "
+                                                + e.getMessage(),
+                                        Toast.LENGTH_LONG
+                                ).show();
+
+                                applyFilters();
+                            });
 
                 })
                 .addOnFailureListener(e -> Toast.makeText(
@@ -93,7 +145,259 @@ public class ManageReservationsActivity extends AppCompatActivity {
                         Toast.LENGTH_LONG
                 ).show());
     }
+    private void confirmStatusChange(
+            String reservationId, String newStatus) {
 
+        new AlertDialog.Builder(this)
+                .setTitle("Update Reservation")
+                .setMessage(
+                        "Are you sure you want to mark this reservation as "
+                                + newStatus + "?"
+                )
+                .setNegativeButton("Cancel", (dialog, which) ->
+                        dialog.dismiss()
+                )
+                .setPositiveButton("Confirm", (dialog, which) -> {
+
+                    if ("approved".equals(newStatus)) {
+                        approveReservationAndCreateWorkspace(reservationId);
+                    } else {
+                        updateReservationStatus(reservationId, newStatus);
+                    }
+
+                })
+                .show();
+    }
+
+    // Approve reservation and automatically create its workspace.
+    private void approveReservationAndCreateWorkspace(String reservationId) {
+
+        firestore.collection("users")
+                .whereEqualTo("role", "lab_staff")
+                .get()
+                .addOnSuccessListener(usersSnapshot -> {
+
+                    ArrayList<DocumentSnapshot> activeStaffList =
+                            new ArrayList<>();
+
+                    for (DocumentSnapshot user : usersSnapshot) {
+
+                        String accountStatus =
+                                user.getString("accountStatus");
+
+                        if ("active".equalsIgnoreCase(accountStatus)) {
+                            activeStaffList.add(user);
+                        }
+                    }
+
+                    if (activeStaffList.isEmpty()) {
+                        Toast.makeText(
+                                this,
+                                "No active Lab Staff account found.",
+                                Toast.LENGTH_LONG
+                        ).show();
+                        return;
+                    }
+
+                    if (activeStaffList.size() > 1) {
+                        Toast.makeText(
+                                this,
+                                "Multiple active Lab Staff accounts found. "
+                                        + "Please check user records.",
+                                Toast.LENGTH_LONG
+                        ).show();
+                        return;
+                    }
+
+                    String labStaffId =
+                            activeStaffList.get(0).getId();
+
+                    createWorkspaceForReservation(
+                            reservationId,
+                            labStaffId
+                    );
+
+                })
+                .addOnFailureListener(e -> Toast.makeText(
+                        this,
+                        "Unable to find active Lab Staff: " + e.getMessage(),
+                        Toast.LENGTH_LONG
+                ).show());
+    }
+
+    private void createWorkspaceForReservation(
+            String reservationId, String labStaffId) {
+
+        DocumentReference reservationRef =
+                firestore.collection("reservations")
+                        .document(reservationId);
+
+        reservationRef.get()
+                .addOnSuccessListener(reservation -> {
+
+                    if (!reservation.exists()) {
+                        Toast.makeText(
+                                this,
+                                "Reservation not found.",
+                                Toast.LENGTH_LONG
+                        ).show();
+                        return;
+                    }
+
+                    String boardId = reservation.getString("boardId");
+
+                    if (boardId == null || boardId.trim().isEmpty()) {
+                        Toast.makeText(
+                                this,
+                                "Board ID is missing in this reservation.",
+                                Toast.LENGTH_LONG
+                        ).show();
+                        return;
+                    }
+
+                    String boardName = reservation.getString("boardName");
+                    String developerId = reservation.getString("developerId");
+
+                    DocumentReference boardRef =
+                            firestore.collection("boards")
+                                    .document(boardId);
+
+                    DocumentReference staffRef =
+                            firestore.collection("users")
+                                    .document(labStaffId);
+
+                    // Use reservation ID to prevent duplicate workspaces.
+                    DocumentReference workspaceRef =
+                            firestore.collection("workspaces")
+                                    .document(reservationId);
+
+                    firestore.runTransaction(transaction -> {
+
+                        DocumentSnapshot currentReservation =
+                                transaction.get(reservationRef);
+
+                        DocumentSnapshot board =
+                                transaction.get(boardRef);
+
+                        DocumentSnapshot staff =
+                                transaction.get(staffRef);
+
+                        DocumentSnapshot existingWorkspace =
+                                transaction.get(workspaceRef);
+
+                        if (!currentReservation.exists()) {
+                            throw new IllegalStateException(
+                                    "Reservation no longer exists."
+                            );
+                        }
+
+                        if (!board.exists()) {
+                            throw new IllegalStateException(
+                                    "Reserved board does not exist."
+                            );
+                        }
+
+                        if (!staff.exists()
+                                || !"lab_staff".equalsIgnoreCase(
+                                staff.getString("role"))
+                                || !"active".equalsIgnoreCase(
+                                staff.getString("accountStatus"))) {
+
+                            throw new IllegalStateException(
+                                    "Assigned Lab Staff account is not active."
+                            );
+                        }
+
+                        String currentBoardName =
+                                board.getString("boardName");
+
+                        if (currentBoardName == null) {
+                            currentBoardName = boardName;
+                        }
+
+                        String rackLocation =
+                                board.getString("rackLocation");
+
+                        if (rackLocation == null) {
+                            rackLocation = "Not assigned";
+                        }
+
+                        // Create only when this reservation has no workspace.
+                        if (!existingWorkspace.exists()) {
+
+                            Map<String, Object> workspaceData =
+                                    new HashMap<>();
+
+                            workspaceData.put(
+                                    "workspaceName",
+                                    (currentBoardName == null
+                                            ? "Board"
+                                            : currentBoardName)
+                                            + " Workspace"
+                            );
+
+                            workspaceData.put("boardId", boardId);
+                            workspaceData.put("labStaffId", labStaffId);
+                            workspaceData.put("status", "assigned");
+                            workspaceData.put("rackLocation", rackLocation);
+                            workspaceData.put("accessType", "remote");
+                            workspaceData.put(
+                                    "reservationId",
+                                    reservationId
+                            );
+
+                            if (developerId != null) {
+                                workspaceData.put(
+                                        "developerId",
+                                        developerId
+                                );
+                            }
+
+                            workspaceData.put(
+                                    "createdAt",
+                                    FieldValue.serverTimestamp()
+                            );
+
+                            transaction.set(
+                                    workspaceRef,
+                                    workspaceData
+                            );
+                        }
+
+                        transaction.update(
+                                reservationRef,
+                                "status",
+                                "approved"
+                        );
+
+                        return null;
+
+                    }).addOnSuccessListener(unused -> {
+
+                        Toast.makeText(
+                                this,
+                                "Reservation approved and workspace assigned successfully!",
+                                Toast.LENGTH_LONG
+                        ).show();
+
+                        loadReservations();
+
+                    }).addOnFailureListener(e -> Toast.makeText(
+                            this,
+                            "Unable to approve reservation: "
+                                    + e.getMessage(),
+                            Toast.LENGTH_LONG
+                    ).show());
+
+                })
+                .addOnFailureListener(e -> Toast.makeText(
+                        this,
+                        "Unable to read reservation: " + e.getMessage(),
+                        Toast.LENGTH_LONG
+                ).show());
+    }
+
+    // Reject and Complete continue using the existing status update.
     private void updateReservationStatus(
             String reservationId, String newStatus) {
 
@@ -109,6 +413,7 @@ public class ManageReservationsActivity extends AppCompatActivity {
                     ).show();
 
                     loadReservations();
+
                 })
                 .addOnFailureListener(e -> Toast.makeText(
                         this,
@@ -117,310 +422,145 @@ public class ManageReservationsActivity extends AppCompatActivity {
                 ).show());
     }
 
-    private int dp(int value) {
-        return (int) TypedValue.applyDimension(
-                TypedValue.COMPLEX_UNIT_DIP,
-                value,
-                getResources().getDisplayMetrics()
+    private void setupStatusFilter() {
+
+        String[] statuses = {
+                "All",
+                "Pending",
+                "Approved",
+                "Rejected",
+                "Completed"
+        };
+
+        ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(
+                this,
+                android.R.layout.simple_spinner_item,
+                statuses
+        );
+
+        spinnerAdapter.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item
+        );
+
+        spReservationStatusFilter.setAdapter(spinnerAdapter);
+
+        spReservationStatusFilter.setOnItemSelectedListener(
+                new AdapterView.OnItemSelectedListener() {
+                    @Override
+                    public void onItemSelected(
+                            AdapterView<?> parent,
+                            View view,
+                            int position,
+                            long id) {
+
+                        selectedStatus = statuses[position];
+                        applyFilters();
+                    }
+
+                    @Override
+                    public void onNothingSelected(AdapterView<?> parent) {
+                    }
+                }
         );
     }
+    private void setupSearch() {
 
-    private TextView createText(String value, int size, boolean bold) {
+        etReservationSearch.addTextChangedListener(new TextWatcher() {
 
-        TextView text = new TextView(this);
-        text.setText(value);
-        text.setTextColor(Color.parseColor("#202832"));
-        text.setTextSize(size);
-        text.setTypeface(
-                android.graphics.Typeface.create(
-                        "serif", bold
-                                ? android.graphics.Typeface.BOLD
-                                : android.graphics.Typeface.NORMAL
-                )
-        );
+            @Override
+            public void beforeTextChanged(
+                    CharSequence s, int start, int count, int after) {
+            }
 
-        // Apply BoardLink font.
-        text.setTypeface(
-                androidx.core.content.res.ResourcesCompat.getFont(
-                        this, R.font.zen_antique
-                ),
-                bold ? android.graphics.Typeface.BOLD
-                        : android.graphics.Typeface.NORMAL
-        );
+            @Override
+            public void onTextChanged(
+                    CharSequence s, int start, int before, int count) {
 
-        LinearLayout.LayoutParams params =
-                new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT,
-                        ViewGroup.LayoutParams.WRAP_CONTENT
-                );
+                searchText = s.toString().trim().toLowerCase(Locale.ROOT);
+                applyFilters();
+            }
 
-        params.bottomMargin = dp(7);
-        text.setLayoutParams(params);
-
-        return text;
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
     }
 
-    private class ReservationAdapter
-            extends RecyclerView.Adapter<ReservationAdapter.ReservationViewHolder> {
+    private void applyFilters() {
 
-        @NonNull
-        @Override
-        public ReservationViewHolder onCreateViewHolder(
-                @NonNull ViewGroup parent, int viewType) {
+        reservationList.clear();
 
-            MaterialCardView card = new MaterialCardView(
-                    ManageReservationsActivity.this
-            );
+        for (QueryDocumentSnapshot reservation : allReservationList) {
 
-            RecyclerView.LayoutParams cardParams =
-                    new RecyclerView.LayoutParams(
-                            ViewGroup.LayoutParams.MATCH_PARENT,
-                            ViewGroup.LayoutParams.WRAP_CONTENT
-                    );
-
-            cardParams.setMargins(dp(8), dp(8), dp(8), dp(8));
-
-            card.setLayoutParams(cardParams);
-            card.setRadius(dp(14));
-            card.setCardElevation(dp(3));
-            card.setStrokeWidth(dp(1));
-            card.setStrokeColor(Color.parseColor("#B28B50"));
-            card.setCardBackgroundColor(Color.WHITE);
-
-            LinearLayout content = new LinearLayout(
-                    ManageReservationsActivity.this
-            );
-
-            content.setOrientation(LinearLayout.VERTICAL);
-            content.setPadding(dp(16), dp(16), dp(16), dp(16));
-
-            card.addView(content);
-
-            TextView tvBoard = createText("", 18, true);
-            TextView tvDeveloper = createText("", 14, false);
-            TextView tvEmail = createText("", 14, false);
-            TextView tvPurpose = createText("", 14, false);
-            TextView tvStatus = createText("", 15, true);
-
-            LinearLayout buttons = new LinearLayout(
-                    ManageReservationsActivity.this
-            );
-
-            buttons.setOrientation(LinearLayout.HORIZONTAL);
-            buttons.setGravity(Gravity.CENTER_VERTICAL);
-
-            MaterialButton btnApprove = createButton("Approve");
-            MaterialButton btnReject = createButton("Reject");
-            MaterialButton btnComplete = createButton("Complete");
-
-            buttons.addView(btnApprove);
-            buttons.addView(btnReject);
-            buttons.addView(btnComplete);
-
-            content.addView(tvBoard);
-            content.addView(tvDeveloper);
-            content.addView(tvEmail);
-            content.addView(tvPurpose);
-            content.addView(tvStatus);
-            content.addView(buttons);
-
-            return new ReservationViewHolder(
-                    card, tvBoard, tvDeveloper, tvEmail,
-                    tvPurpose, tvStatus,
-                    btnApprove, btnReject, btnComplete
-            );
-        }
-
-        @Override
-        public void onBindViewHolder(
-                @NonNull ReservationViewHolder holder, int position) {
-
-            QueryDocumentSnapshot reservation =
-                    reservationList.get(position);
-
-            String reservationId = reservation.getId();
             String boardName = reservation.getString("boardName");
             String developerId = reservation.getString("developerId");
-            String purpose = reservation.getString("purpose");
             String status = reservation.getString("status");
 
-            holder.tvBoard.setText(
-                    "Board: " + (boardName == null ? "Unknown" : boardName)
-            );
+            if (boardName == null) {
+                boardName = "";
+            }
 
-            holder.tvPurpose.setText(
-                    "Purpose: " + (purpose == null ? "Not specified" : purpose)
-            );
+            if (developerId == null) {
+                developerId = "";
+            }
 
-            holder.tvStatus.setText(
-                    "Status: " + (status == null ? "Unknown" : status)
-            );
+            if (status == null) {
+                status = "";
+            }
 
-            holder.tvDeveloper.setText("Developer: Loading...");
-            holder.tvEmail.setText("Email: Loading...");
+            // Check selected reservation status.
+            boolean matchesStatus =
+                    selectedStatus.equals("All")
+                            || status.equalsIgnoreCase(selectedStatus);
 
-            if (developerId != null) {
+            // Get developer name and email for searching.
+            String developerDetails =
+                    developerSearchData.get(developerId);
 
-                firestore.collection("users")
-                        .document(developerId)
-                        .get()
-                        .addOnSuccessListener(userDocument -> {
+            if (developerDetails == null) {
+                developerDetails = "";
+            }
 
-                            if (userDocument.exists()) {
+            // Search board name, developer name, email or developer ID.
+            String searchableText =
+                    boardName + " "
+                            + developerDetails + " "
+                            + developerId;
 
-                                String name = userDocument.getString("fullName");
-                                String email = userDocument.getString("email");
+            boolean matchesSearch = searchableText
+                    .toLowerCase(Locale.ROOT)
+                    .contains(searchText);
 
-                                holder.tvDeveloper.setText(
-                                        "Developer: " +
-                                                (name == null ? "Unknown" : name)
-                                );
+            if (matchesStatus && matchesSearch) {
+                reservationList.add(reservation);
+            }
+        }
 
-                                holder.tvEmail.setText(
-                                        "Email: " +
-                                                (email == null ? "Unknown" : email)
-                                );
+        adapter.notifyDataSetChanged();
 
-                            } else {
-                                holder.tvDeveloper.setText("Developer: Unknown");
-                                holder.tvEmail.setText("Email: Unknown");
-                            }
-                        })
-                        .addOnFailureListener(e -> {
-                            holder.tvDeveloper.setText("Developer: Unavailable");
-                            holder.tvEmail.setText("Email: Unavailable");
-                        });
+        tvReservationsCount.setText(
+                "Reservations (" + reservationList.size() + ")"
+        );
 
+        if (reservationList.isEmpty()) {
+
+            tvReservationsEmpty.setVisibility(View.VISIBLE);
+            rvAdminReservations.setVisibility(View.GONE);
+
+            if (allReservationList.isEmpty()) {
+                tvReservationsEmpty.setText(
+                        "No reservation requests found."
+                );
             } else {
-                holder.tvDeveloper.setText("Developer: Unknown");
-                holder.tvEmail.setText("Email: Unknown");
+                tvReservationsEmpty.setText(
+                        "No reservations match your search or filter."
+                );
             }
 
-            boolean pending = status != null
-                    && status.equalsIgnoreCase("pending");
+        } else {
 
-            boolean approved = status != null
-                    && status.equalsIgnoreCase("approved");
-
-            holder.btnApprove.setVisibility(
-                    pending ? View.VISIBLE : View.GONE
-            );
-
-            holder.btnReject.setVisibility(
-                    pending ? View.VISIBLE : View.GONE
-            );
-
-            holder.btnComplete.setVisibility(
-                    approved ? View.VISIBLE : View.GONE
-            );
-
-            holder.btnApprove.setOnClickListener(v ->
-                    confirmStatusChange(
-                            reservationId, "approved"
-                    )
-            );
-
-            holder.btnReject.setOnClickListener(v ->
-                    confirmStatusChange(
-                            reservationId, "rejected"
-                    )
-            );
-
-            holder.btnComplete.setOnClickListener(v ->
-                    confirmStatusChange(
-                            reservationId, "completed"
-                    )
-            );
-        }
-
-        private void confirmStatusChange(
-                String reservationId, String newStatus) {
-
-            new AlertDialog.Builder(ManageReservationsActivity.this)
-                    .setTitle("Update Reservation")
-                    .setMessage(
-                            "Are you sure you want to mark this reservation as "
-                                    + newStatus + "?"
-                    )
-                    .setNegativeButton("Cancel", (dialog, which) ->
-                            dialog.dismiss()
-                    )
-                    .setPositiveButton("Confirm", (dialog, which) ->
-                            updateReservationStatus(
-                                    reservationId, newStatus
-                            )
-                    )
-                    .show();
-        }
-
-        private MaterialButton createButton(String label) {
-
-            MaterialButton button = new MaterialButton(
-                    ManageReservationsActivity.this
-            );
-
-            button.setText(label);
-            button.setTextSize(11);
-            button.setTextColor(Color.WHITE);
-            button.setAllCaps(false);
-            button.setTypeface(
-                    androidx.core.content.res.ResourcesCompat.getFont(
-                            ManageReservationsActivity.this,
-                            R.font.zen_antique
-                    )
-            );
-
-            button.setBackgroundTintList(
-                    android.content.res.ColorStateList.valueOf(
-                            Color.parseColor("#202832")
-                    )
-            );
-
-            LinearLayout.LayoutParams params =
-                    new LinearLayout.LayoutParams(
-                            0,
-                            dp(48),
-                            1
-                    );
-
-            params.setMargins(dp(2), dp(4), dp(2), dp(4));
-            button.setLayoutParams(params);
-
-            return button;
-        }
-
-        @Override
-        public int getItemCount() {
-            return reservationList.size();
-        }
-
-        class ReservationViewHolder extends RecyclerView.ViewHolder {
-
-            TextView tvBoard, tvDeveloper, tvEmail, tvPurpose, tvStatus;
-            MaterialButton btnApprove, btnReject, btnComplete;
-
-            ReservationViewHolder(
-                    @NonNull View itemView,
-                    TextView tvBoard,
-                    TextView tvDeveloper,
-                    TextView tvEmail,
-                    TextView tvPurpose,
-                    TextView tvStatus,
-                    MaterialButton btnApprove,
-                    MaterialButton btnReject,
-                    MaterialButton btnComplete) {
-
-                super(itemView);
-
-                this.tvBoard = tvBoard;
-                this.tvDeveloper = tvDeveloper;
-                this.tvEmail = tvEmail;
-                this.tvPurpose = tvPurpose;
-                this.tvStatus = tvStatus;
-                this.btnApprove = btnApprove;
-                this.btnReject = btnReject;
-                this.btnComplete = btnComplete;
-            }
+            tvReservationsEmpty.setVisibility(View.GONE);
+            rvAdminReservations.setVisibility(View.VISIBLE);
         }
     }
 }

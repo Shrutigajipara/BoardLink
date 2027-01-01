@@ -4,6 +4,7 @@ package com.shruti.boardlink.activities;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
+import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -21,7 +22,7 @@ public class LoginActivity extends AppCompatActivity {
     TextInputEditText etEmail, etPassword;
     MaterialButton btnLogin;
 
-    TextView tvCreateAccount, tvForgotPassword;
+    TextView tvCreateAccount, tvForgotPassword, tvLoginError;
 
     FirebaseAuth firebaseAuth;
     FirebaseFirestore firestore;
@@ -37,6 +38,7 @@ public class LoginActivity extends AppCompatActivity {
 
         tvCreateAccount = findViewById(R.id.tvCreateAccount);
         tvForgotPassword = findViewById(R.id.tvForgotPassword);
+        tvLoginError = findViewById(R.id.tvLoginError);
 
         firebaseAuth = FirebaseAuth.getInstance();
         firestore = FirebaseFirestore.getInstance();
@@ -59,6 +61,8 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void loginUser() {
+
+        hideLoginError();
 
         String email = etEmail.getText().toString().trim();
         String password = etPassword.getText().toString().trim();
@@ -89,6 +93,13 @@ public class LoginActivity extends AppCompatActivity {
 
                     if (task.isSuccessful()) {
 
+                        if (firebaseAuth.getCurrentUser() == null) {
+                            handleLoginError(
+                                    "Unable to verify your account. Please try again."
+                            );
+                            return;
+                        }
+
                         String userId = firebaseAuth.getCurrentUser().getUid();
 
                         firestore.collection("users")
@@ -98,7 +109,7 @@ public class LoginActivity extends AppCompatActivity {
 
                                     if (!document.exists()) {
                                         handleLoginError(
-                                                "User profile not found in Firestore."
+                                                "Your user profile could not be found. Please contact the administrator."
                                         );
                                         return;
                                     }
@@ -110,41 +121,69 @@ public class LoginActivity extends AppCompatActivity {
 
                                     if (!"active".equals(accountStatus)) {
                                         handleLoginError(
-                                                "Your account is disabled. Contact the administrator."
+                                                "Your account has been disabled. Please contact the administrator."
                                         );
                                         return;
                                     }
 
                                     if (role == null || role.isEmpty()) {
                                         handleLoginError(
-                                                "User role not found. Contact the administrator."
+                                                "Your account role could not be verified. Please contact the administrator."
                                         );
                                         return;
                                     }
 
                                     openRoleDashboard(role);
                                 })
-                                .addOnFailureListener(e ->
-                                        handleLoginError(
-                                                "Unable to load user profile: "
-                                                        + e.getMessage()
-                                        ));
+                                .addOnFailureListener(e -> {
+
+                                    handleLoginError(
+                                            "We couldn't verify your account. Please check your internet connection and try again."
+                                    );
+                                });
 
                     } else {
 
-                        String errorMessage = task.getException() != null
-                                ? task.getException().getMessage()
-                                : "Login failed. Please try again.";
+                        String errorMessage = getFriendlyAuthError(
+                                task.getException()
+                        );
 
-                        resetLoginButton();
-
-                        Toast.makeText(
-                                LoginActivity.this,
-                                errorMessage,
-                                Toast.LENGTH_LONG
-                        ).show();
+                        handleLoginError(errorMessage);
                     }
                 });
+    }
+
+    private String getFriendlyAuthError(Exception exception) {
+
+        if (exception == null) {
+            return "Login failed. Please try again.";
+        }
+
+        String error = exception.getMessage();
+
+        if (error == null) {
+            return "Login failed. Please try again.";
+        }
+
+        String lowerError = error.toLowerCase();
+
+        if (lowerError.contains("no user record")
+                || lowerError.contains("user not found")
+                || lowerError.contains("invalid login credentials")
+                || lowerError.contains("password is invalid")) {
+
+            return "Incorrect email or password. Please try again.";
+        }
+
+        if (lowerError.contains("network")) {
+            return "Network error. Please check your internet connection.";
+        }
+
+        if (lowerError.contains("too many requests")) {
+            return "Too many login attempts. Please try again later.";
+        }
+
+        return "Unable to log in. Please check your details and try again.";
     }
 
     private void openRoleDashboard(String role) {
@@ -193,13 +232,21 @@ public class LoginActivity extends AppCompatActivity {
 
         firebaseAuth.signOut();
 
-        Toast.makeText(
-                LoginActivity.this,
-                message,
-                Toast.LENGTH_LONG
-        ).show();
-
         resetLoginButton();
+
+        showLoginError(message);
+    }
+
+    private void showLoginError(String message) {
+
+        tvLoginError.setText(message);
+        tvLoginError.setVisibility(View.VISIBLE);
+    }
+
+    private void hideLoginError() {
+
+        tvLoginError.setText("");
+        tvLoginError.setVisibility(View.GONE);
     }
 
     private void resetLoginButton() {

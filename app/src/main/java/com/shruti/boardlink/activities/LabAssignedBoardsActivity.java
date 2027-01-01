@@ -1,10 +1,12 @@
-
 package com.shruti.boardlink.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -18,23 +20,41 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import com.shruti.boardlink.R;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
 public class LabAssignedBoardsActivity extends AppCompatActivity {
 
     private LinearLayout layoutAssignedBoards;
+
     private TextView tvAssignedBoardsCount;
     private TextView tvAssignedBoardsEmpty;
 
+    private EditText etSearchAssignedBoards;
+
     private FirebaseAuth firebaseAuth;
     private FirebaseFirestore firestore;
+
+    private final List<WorkspaceData> assignedWorkspaces =
+            new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_lab_assigned_boards);
 
-        layoutAssignedBoards = findViewById(R.id.layoutAssignedBoards);
-        tvAssignedBoardsCount = findViewById(R.id.tvAssignedBoardsCount);
-        tvAssignedBoardsEmpty = findViewById(R.id.tvAssignedBoardsEmpty);
+        layoutAssignedBoards =
+                findViewById(R.id.layoutAssignedBoards);
+
+        tvAssignedBoardsCount =
+                findViewById(R.id.tvAssignedBoardsCount);
+
+        tvAssignedBoardsEmpty =
+                findViewById(R.id.tvAssignedBoardsEmpty);
+
+        etSearchAssignedBoards =
+                findViewById(R.id.etSearchAssignedBoards);
 
         MaterialButton btnBack =
                 findViewById(R.id.btnAssignedBoardsBack);
@@ -43,6 +63,34 @@ public class LabAssignedBoardsActivity extends AppCompatActivity {
         firestore = FirebaseFirestore.getInstance();
 
         btnBack.setOnClickListener(v -> finish());
+
+        // Search workspace records
+        etSearchAssignedBoards.addTextChangedListener(
+                new TextWatcher() {
+
+                    @Override
+                    public void beforeTextChanged(
+                            CharSequence s,
+                            int start,
+                            int count,
+                            int after) {
+                    }
+
+                    @Override
+                    public void onTextChanged(
+                            CharSequence s,
+                            int start,
+                            int before,
+                            int count) {
+
+                        filterWorkspaces(s.toString());
+                    }
+
+                    @Override
+                    public void afterTextChanged(Editable s) {
+                    }
+                }
+        );
     }
 
     @Override
@@ -53,7 +101,8 @@ public class LabAssignedBoardsActivity extends AppCompatActivity {
 
     private void loadAssignedWorkspaces() {
 
-        FirebaseUser currentUser = firebaseAuth.getCurrentUser();
+        FirebaseUser currentUser =
+                firebaseAuth.getCurrentUser();
 
         if (currentUser == null) {
             openLoginScreen();
@@ -63,8 +112,13 @@ public class LabAssignedBoardsActivity extends AppCompatActivity {
         String labStaffId = currentUser.getUid();
 
         layoutAssignedBoards.removeAllViews();
+        assignedWorkspaces.clear();
+
         tvAssignedBoardsEmpty.setVisibility(View.GONE);
-        tvAssignedBoardsCount.setText("Loading assigned workspaces...");
+
+        tvAssignedBoardsCount.setText(
+                "Loading assigned workspaces..."
+        );
 
         firestore.collection("users")
                 .document(labStaffId)
@@ -72,6 +126,7 @@ public class LabAssignedBoardsActivity extends AppCompatActivity {
                 .addOnSuccessListener(userDocument -> {
 
                     String role = userDocument.getString("role");
+
                     String accountStatus =
                             userDocument.getString("accountStatus");
 
@@ -81,9 +136,11 @@ public class LabAssignedBoardsActivity extends AppCompatActivity {
 
                         firebaseAuth.signOut();
 
-                        Toast.makeText(this,
+                        Toast.makeText(
+                                this,
                                 "Access denied. Active Lab Staff account required.",
-                                Toast.LENGTH_LONG).show();
+                                Toast.LENGTH_LONG
+                        ).show();
 
                         openLoginScreen();
                         return;
@@ -96,16 +153,24 @@ public class LabAssignedBoardsActivity extends AppCompatActivity {
 
                                 int total = querySnapshot.size();
 
-                                tvAssignedBoardsCount.setText(
-                                        "Total Assigned Workspaces: " + total
-                                );
-
                                 if (total == 0) {
+
+                                    tvAssignedBoardsCount.setText(
+                                            "Total Assigned Workspaces: 0"
+                                    );
+
+                                    tvAssignedBoardsEmpty.setText(
+                                            "No assigned workspaces available."
+                                    );
+
                                     tvAssignedBoardsEmpty.setVisibility(
                                             View.VISIBLE
                                     );
+
                                     return;
                                 }
+
+                                final int[] remaining = {total};
 
                                 for (DocumentSnapshot document :
                                         querySnapshot.getDocuments()) {
@@ -125,17 +190,24 @@ public class LabAssignedBoardsActivity extends AppCompatActivity {
                                     String accessType =
                                             document.getString("accessType");
 
-                                    if (boardId == null ||
-                                            boardId.trim().isEmpty()) {
+                                    if (boardId == null
+                                            || boardId.trim().isEmpty()) {
 
-                                        addWorkspaceCard(
-                                                workspaceName,
-                                                "Board details unavailable",
-                                                workspaceStatus,
-                                                rackLocation,
-                                                accessType
+                                        addWorkspaceToList(
+                                                new WorkspaceData(
+                                                        workspaceName,
+                                                        "Board details unavailable",
+                                                        "Not available",
+                                                        "Not available",
+                                                        "Not available",
+                                                        workspaceStatus,
+                                                        rackLocation,
+                                                        accessType
+                                                )
                                         );
 
+                                        remaining[0]--;
+                                        finishLoadingIfComplete(remaining[0]);
                                         continue;
                                     }
 
@@ -147,28 +219,58 @@ public class LabAssignedBoardsActivity extends AppCompatActivity {
                                                 String boardName =
                                                         boardDocument.getString("boardName");
 
-                                                if (boardName == null ||
-                                                        boardName.trim().isEmpty()) {
+                                                String manufacturer =
+                                                        boardDocument.getString("manufacturer");
+
+                                                String model =
+                                                        boardDocument.getString("model");
+
+                                                String protocol =
+                                                        boardDocument.getString("protocol");
+
+                                                if (boardName == null
+                                                        || boardName.trim().isEmpty()) {
                                                     boardName = boardId;
                                                 }
 
-                                                addWorkspaceCard(
-                                                        workspaceName,
-                                                        boardName,
-                                                        workspaceStatus,
-                                                        rackLocation,
-                                                        accessType
+                                                addWorkspaceToList(
+                                                        new WorkspaceData(
+                                                                workspaceName,
+                                                                boardName,
+                                                                manufacturer,
+                                                                model,
+                                                                protocol,
+                                                                workspaceStatus,
+                                                                rackLocation,
+                                                                accessType
+                                                        )
+                                                );
+
+                                                remaining[0]--;
+                                                finishLoadingIfComplete(
+                                                        remaining[0]
                                                 );
                                             })
-                                            .addOnFailureListener(e ->
-                                                    addWorkspaceCard(
-                                                            workspaceName,
-                                                            boardId,
-                                                            workspaceStatus,
-                                                            rackLocation,
-                                                            accessType
-                                                    )
-                                            );
+                                            .addOnFailureListener(e -> {
+
+                                                addWorkspaceToList(
+                                                        new WorkspaceData(
+                                                                workspaceName,
+                                                                boardId,
+                                                                "Not available",
+                                                                "Not available",
+                                                                "Not available",
+                                                                workspaceStatus,
+                                                                rackLocation,
+                                                                accessType
+                                                        )
+                                                );
+
+                                                remaining[0]--;
+                                                finishLoadingIfComplete(
+                                                        remaining[0]
+                                                );
+                                            });
                                 }
                             })
                             .addOnFailureListener(e -> {
@@ -177,27 +279,122 @@ public class LabAssignedBoardsActivity extends AppCompatActivity {
                                         "Unable to load assigned workspaces"
                                 );
 
-                                Toast.makeText(this,
+                                tvAssignedBoardsEmpty.setText(
+                                        "Unable to load workspaces. Please try again."
+                                );
+
+                                tvAssignedBoardsEmpty.setVisibility(
+                                        View.VISIBLE
+                                );
+
+                                Toast.makeText(
+                                        this,
                                         "Error: " + e.getMessage(),
-                                        Toast.LENGTH_LONG).show();
+                                        Toast.LENGTH_LONG
+                                ).show();
                             });
                 })
                 .addOnFailureListener(e -> {
 
-                    Toast.makeText(this,
+                    Toast.makeText(
+                            this,
                             "Unable to verify account: " + e.getMessage(),
-                            Toast.LENGTH_LONG).show();
+                            Toast.LENGTH_LONG
+                    ).show();
 
                     finish();
                 });
     }
 
-    private void addWorkspaceCard(
-            String workspaceName,
-            String boardName,
-            String status,
-            String rackLocation,
-            String accessType) {
+    private void addWorkspaceToList(WorkspaceData workspace) {
+
+        assignedWorkspaces.add(workspace);
+    }
+
+    private void finishLoadingIfComplete(int remaining) {
+
+        if (remaining == 0) {
+
+            filterWorkspaces(
+                    etSearchAssignedBoards.getText().toString()
+            );
+        }
+    }
+
+    // Search and filter workspace records
+    private void filterWorkspaces(String searchText) {
+
+        String query = searchText
+                .trim()
+                .toLowerCase(Locale.ROOT);
+
+        layoutAssignedBoards.removeAllViews();
+
+        int filteredCount = 0;
+
+        for (WorkspaceData workspace : assignedWorkspaces) {
+
+            boolean matches =
+                    safe(workspace.workspaceName)
+                            .toLowerCase(Locale.ROOT)
+                            .contains(query)
+
+                            || safe(workspace.boardName)
+                            .toLowerCase(Locale.ROOT)
+                            .contains(query)
+
+                            || safe(workspace.manufacturer)
+                            .toLowerCase(Locale.ROOT)
+                            .contains(query);
+
+            if (matches) {
+
+                addWorkspaceCard(workspace);
+                filteredCount++;
+            }
+        }
+
+        if (query.isEmpty()) {
+
+            tvAssignedBoardsCount.setText(
+                    "Total Assigned Workspaces: "
+                            + assignedWorkspaces.size()
+            );
+
+        } else {
+
+            tvAssignedBoardsCount.setText(
+                    "Showing " + filteredCount
+                            + " of " + assignedWorkspaces.size()
+                            + " assigned workspaces"
+            );
+        }
+
+        if (filteredCount == 0) {
+
+            if (assignedWorkspaces.isEmpty()) {
+
+                tvAssignedBoardsEmpty.setText(
+                        "No assigned workspaces available."
+                );
+
+            } else {
+
+                tvAssignedBoardsEmpty.setText(
+                        "No matching workspaces found."
+                );
+            }
+
+            tvAssignedBoardsEmpty.setVisibility(View.VISIBLE);
+
+        } else {
+
+            tvAssignedBoardsEmpty.setVisibility(View.GONE);
+        }
+    }
+
+    // Display one workspace card using XML
+    private void addWorkspaceCard(WorkspaceData workspace) {
 
         View card = LayoutInflater.from(this).inflate(
                 R.layout.item_lab_assigned_workspace,
@@ -211,6 +408,15 @@ public class LabAssignedBoardsActivity extends AppCompatActivity {
         TextView tvWorkspaceBoard =
                 card.findViewById(R.id.tvWorkspaceBoard);
 
+        TextView tvWorkspaceManufacturer =
+                card.findViewById(R.id.tvWorkspaceManufacturer);
+
+        TextView tvWorkspaceModel =
+                card.findViewById(R.id.tvWorkspaceModel);
+
+        TextView tvWorkspaceProtocol =
+                card.findViewById(R.id.tvWorkspaceProtocol);
+
         TextView tvWorkspaceStatus =
                 card.findViewById(R.id.tvWorkspaceStatus);
 
@@ -220,17 +426,77 @@ public class LabAssignedBoardsActivity extends AppCompatActivity {
         TextView tvWorkspaceAccess =
                 card.findViewById(R.id.tvWorkspaceAccess);
 
-        tvWorkspaceName.setText(safe(workspaceName));
-        tvWorkspaceBoard.setText("Board: " + safe(boardName));
-        tvWorkspaceStatus.setText("Status: " + safe(status));
-        tvWorkspaceRack.setText("Rack Location: " + safe(rackLocation));
-        tvWorkspaceAccess.setText("Access Type: " + safe(accessType));
+        tvWorkspaceName.setText(safe(workspace.workspaceName));
+
+        tvWorkspaceBoard.setText(
+                "Board: " + safe(workspace.boardName)
+        );
+
+        tvWorkspaceManufacturer.setText(
+                "Manufacturer: " + safe(workspace.manufacturer)
+        );
+
+        tvWorkspaceModel.setText(
+                "Model: " + safe(workspace.model)
+        );
+
+        tvWorkspaceProtocol.setText(
+                "Protocol: " + safe(workspace.protocol)
+        );
+
+        tvWorkspaceStatus.setText(
+                "Status: " + safe(workspace.status)
+        );
+
+        tvWorkspaceRack.setText(
+                "Rack Location: " + safe(workspace.rackLocation)
+        );
+
+        tvWorkspaceAccess.setText(
+                "Access Type: " + safe(workspace.accessType)
+        );
 
         layoutAssignedBoards.addView(card);
     }
 
     private String safe(String value) {
-        return value == null ? "" : value;
+
+        return value == null || value.trim().isEmpty()
+                ? "Not available"
+                : value;
+    }
+
+    // Workspace data model
+    private static class WorkspaceData {
+
+        String workspaceName;
+        String boardName;
+        String manufacturer;
+        String model;
+        String protocol;
+        String status;
+        String rackLocation;
+        String accessType;
+
+        WorkspaceData(
+                String workspaceName,
+                String boardName,
+                String manufacturer,
+                String model,
+                String protocol,
+                String status,
+                String rackLocation,
+                String accessType) {
+
+            this.workspaceName = workspaceName;
+            this.boardName = boardName;
+            this.manufacturer = manufacturer;
+            this.model = model;
+            this.protocol = protocol;
+            this.status = status;
+            this.rackLocation = rackLocation;
+            this.accessType = accessType;
+        }
     }
 
     private void openLoginScreen() {
@@ -241,11 +507,12 @@ public class LabAssignedBoardsActivity extends AppCompatActivity {
         );
 
         intent.setFlags(
-                Intent.FLAG_ACTIVITY_NEW_TASK |
-                        Intent.FLAG_ACTIVITY_CLEAR_TASK
+                Intent.FLAG_ACTIVITY_NEW_TASK
+                        | Intent.FLAG_ACTIVITY_CLEAR_TASK
         );
 
         startActivity(intent);
         finish();
+
     }
 }
